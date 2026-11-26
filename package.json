@@ -4,7 +4,14 @@
   "version": "0.1.0",
   "description": "Local chess analysis UI",
   "type": "module",
+  "scripts": {
+    "format": "prettier --write web/index.html web/styles.css web/app.js web/navigation.js",
+    "format:check": "prettier --check web/index.html web/styles.css web/app.js web/navigation.js"
+  },
   "dependencies": {
     "chess.js": "^1.4.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
   }
 }

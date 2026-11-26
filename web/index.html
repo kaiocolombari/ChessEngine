@@ -1,162 +1,750 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101c19">
-  <meta name="description" content="Análise de xadrez local com perfis Patricia e Mr. Brilliant.">
-  <title>RookLab — Chess analysis</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="RookLab início">
-      <span class="brand-mark"><span></span><span></span><span></span></span>
-      <span>rook<span>lab</span></span>
-      <small>LOCAL CHESS STUDIO</small>
-    </a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <button class="nav-link active" data-view="analysis">Analysis board</button>
-      <button class="nav-link" data-view="arena">Arena <span class="soon-dot"></span></button>
-    </nav>
-    <div class="topbar-right">
-      <span class="local-status"><i></i> ENGINE LOCAL</span>
-      <button class="icon-button" id="helpButton" title="Sobre o RookLab" aria-label="Sobre o RookLab">?</button>
-      <div class="avatar">K</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9e1d3" />
+    <meta
+      name="description"
+      content="RookLab — laboratório local de xadrez com análise híbrida, partidas e estudos."
+    />
+    <title>RookLab — Chess workspace</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="app-nav" aria-label="Navegação principal">
+        <a class="nav-brand" href="#home" data-route="home" aria-label="RookLab início">
+          <span class="brand-mark">♞</span>
+          <span>rook<span>lab</span></span>
+        </a>
+        <div class="nav-section-label">WORKSPACE</div>
+        <nav class="nav-links">
+          <button class="nav-link active" data-route="home">
+            <span class="nav-icon">⌂</span><span>Início</span>
+          </button>
+          <button class="nav-link" data-route="analysis">
+            <span class="nav-icon">♟</span><span>Analisar</span><kbd>1</kbd>
+          </button>
+          <button class="nav-link" data-route="play">
+            <span class="nav-icon">⚔</span><span>Jogar</span><kbd>2</kbd>
+          </button>
+          <button class="nav-link" data-route="study">
+            <span class="nav-icon">▤</span><span>Estudos</span><kbd>3</kbd>
+          </button>
+        </nav>
+        <div class="nav-bottom">
+          <div class="nav-engine-state">
+            <span class="nav-engine-indicator"></span>
+            <div><strong>Engines locais</strong><small>CPU + GPU neural</small></div>
+          </div>
+          <span class="nav-version">ROOKLAB · v0.4</span>
+        </div>
+      </aside>
+
+      <div class="app-content">
+        <header class="topbar">
+          <a class="brand" href="/" aria-label="RookLab">
+            <span class="brand-mark">♞</span>
+            <span class="brand-name">rook<span>lab</span></span>
+            <span class="brand-divider"></span>
+            <span class="brand-caption">ANALYSIS BOARD</span>
+          </a>
+          <div class="topbar-center">
+            <span class="local-status"><i></i> ENGINE LOCAL</span
+            ><span class="topbar-engine">Stockfish CPU + Leela GPU</span>
+          </div>
+          <div class="topbar-actions">
+            <span class="topbar-context" id="topbarContext">Seu espaço de xadrez</span>
+            <button class="text-button" id="helpButton">Sobre</button>
+            <span class="version-tag">v0.4</span>
+          </div>
+        </header>
+
+        <section class="route-page home-page active" id="homePage" data-page="home">
+          <div class="home-hero">
+            <div class="hero-copy">
+              <span class="section-kicker">SEU LABORATÓRIO DE XADREZ</span>
+              <h1>Jogue com ideias.<br /><em>Entenda cada posição.</em></h1>
+              <p>
+                Um espaço de análise local com Stockfish na CPU, Leela na GPU e personalidades que
+                enxergam o tabuleiro de formas diferentes.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-button hero-primary" data-route="analysis">
+                  Abrir análise <span>→</span>
+                </button>
+                <button class="secondary-button" data-route="play">Escolher adversário</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-orbit orbit-one"></div>
+              <div class="hero-orbit orbit-two"></div>
+              <div class="hero-piece">♞</div>
+              <span class="hero-coordinate coordinate-a">e4</span>
+              <span class="hero-coordinate coordinate-b">c6</span>
+              <span class="hero-coordinate coordinate-c">♟</span>
+            </div>
+            <div class="hero-meta">
+              <span><i></i> EXECUÇÃO 100% LOCAL</span><span>STOCKFISH 19 + LC0</span>
+            </div>
+          </div>
+
+          <div class="home-section-heading">
+            <div>
+              <span class="section-kicker">COMECE POR AQUI</span>
+              <h2>O que vamos fazer hoje?</h2>
+            </div>
+            <span class="home-date-label">ROOKLAB WORKSPACE</span>
+          </div>
+          <div class="feature-grid">
+            <button class="feature-card feature-analysis" data-route="analysis">
+              <span class="feature-icon">⌕</span
+              ><span class="feature-eyebrow">ESTUDO DE POSIÇÃO</span>
+              <strong>Analisar uma posição</strong>
+              <p>Explore variantes, compare CPU e GPU e acompanhe as setas no tabuleiro.</p>
+              <span class="feature-link">Abrir tabuleiro <b>↗</b></span>
+            </button>
+            <button class="feature-card feature-play" data-route="play">
+              <span class="feature-icon">⚔</span><span class="feature-eyebrow">PARTIDA LOCAL</span>
+              <strong>Escolher um adversário</strong>
+              <p>
+                Enfrente Patricia, Mr. Brilliant ou Monster, ou coloque duas personalidades para
+                jogar.
+              </p>
+              <span class="feature-link">Configurar partida <b>↗</b></span>
+            </button>
+            <button class="feature-card feature-study" data-route="study">
+              <span class="feature-icon">▤</span
+              ><span class="feature-eyebrow">REPERTÓRIO E POSIÇÕES</span>
+              <strong>Importar um estudo</strong>
+              <p>Carregue FEN ou PGN para revisar uma posição ou percorrer uma partida inteira.</p>
+              <span class="feature-link">Abrir estudos <b>↗</b></span>
+            </button>
+          </div>
+
+          <div class="home-bottom-grid">
+            <div class="home-note-card">
+              <span class="section-kicker">TRÊS FORMAS DE PENSAR</span>
+              <div class="home-personas">
+                <span><img src="/assets/patricia.jpg" alt="" /> Patricia</span
+                ><span><img src="/assets/MrB.jpg" alt="" /> Mr. Brilliant</span
+                ><span><img src="/assets/monster.png" alt="" /> Monster</span>
+              </div>
+            </div>
+            <div class="home-note-card engine-note">
+              <span class="engine-note-pulse"></span>
+              <div>
+                <strong>Seu hardware, suas análises.</strong>
+                <p>Sem nuvem, sem conta e sem chamadas para serviços externos.</p>
+              </div>
+              <span class="local-chip">OFFLINE READY</span>
+            </div>
+          </div>
+        </section>
+
+        <main class="workspace route-page" id="analysisPage" data-page="analysis">
+          <section class="board-column">
+            <div class="page-heading">
+              <div>
+                <div class="breadcrumb">FERRAMENTAS <span>/</span> ANÁLISE</div>
+                <h1>Analysis board</h1>
+                <p>Explore qualquer posição e acompanhe as melhores continuações.</p>
+              </div>
+              <div class="heading-actions">
+                <button class="secondary-button" id="flipButton" title="Virar tabuleiro">
+                  <span>⇅</span> Virar
+                </button>
+                <button class="secondary-button" id="resetButton" title="Voltar à posição inicial">
+                  <span>↺</span> Reiniciar
+                </button>
+              </div>
+            </div>
+
+            <div class="board-layout">
+              <div class="eval-rail" aria-label="Avaliação da posição">
+                <div class="evaluation-bar">
+                  <div class="eval-black" id="evalBlack"></div>
+                  <div class="eval-white" id="evalWhite"></div>
+                </div>
+                <span class="eval-rail-label" id="evalText">0.0</span>
+              </div>
+              <div class="board-main">
+                <div class="player-strip">
+                  <div class="player-ident">
+                    <span class="player-avatar black-avatar">♚</span>
+                    <div>
+                      <strong>Pretas</strong><small id="blackMeta">Aguardando análise</small>
+                    </div>
+                  </div>
+                  <div class="turn-badge">
+                    <i id="turnDot"></i><span id="turnLabel">Brancas jogam</span>
+                  </div>
+                </div>
+                <div class="board-wrap">
+                  <div class="rank-labels" id="rankLabels" aria-hidden="true"></div>
+                  <div class="board" id="board" role="grid" aria-label="Tabuleiro de xadrez"></div>
+                  <div class="file-labels" id="fileLabels" aria-hidden="true"></div>
+                  <svg
+                    class="arrow-layer"
+                    id="arrowLayer"
+                    viewBox="0 0 8 8"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <marker
+                        id="arrowBrilliant"
+                        viewBox="0 0 10 10"
+                        markerWidth=".28"
+                        markerHeight=".28"
+                        refX="8.5"
+                        refY="5"
+                        orient="auto"
+                        markerUnits="userSpaceOnUse"
+                      >
+                        <path d="M0 0 L10 5 L0 10 Z" fill="#70d5ed" />
+                      </marker>
+                      <marker
+                        id="arrowExcellent"
+                        viewBox="0 0 10 10"
+                        markerWidth=".28"
+                        markerHeight=".28"
+                        refX="8.5"
+                        refY="5"
+                        orient="auto"
+                        markerUnits="userSpaceOnUse"
+                      >
+                        <path d="M0 0 L10 5 L0 10 Z" fill="#8dcdf1" />
+                      </marker>
+                      <marker
+                        id="arrowBest"
+                        viewBox="0 0 10 10"
+                        markerWidth=".28"
+                        markerHeight=".28"
+                        refX="8.5"
+                        refY="5"
+                        orient="auto"
+                        markerUnits="userSpaceOnUse"
+                      >
+                        <path d="M0 0 L10 5 L0 10 Z" fill="#62b96f" />
+                      </marker>
+                      <marker
+                        id="arrowGood"
+                        viewBox="0 0 10 10"
+                        markerWidth=".28"
+                        markerHeight=".28"
+                        refX="8.5"
+                        refY="5"
+                        orient="auto"
+                        markerUnits="userSpaceOnUse"
+                      >
+                        <path d="M0 0 L10 5 L0 10 Z" fill="#9abf68" />
+                      </marker>
+                      <marker
+                        id="arrowInaccuracy"
+                        viewBox="0 0 10 10"
+                        markerWidth=".28"
+                        markerHeight=".28"
+                        refX="8.5"
+                        refY="5"
+                        orient="auto"
+                        markerUnits="userSpaceOnUse"
+                      >
+                        <path d="M0 0 L10 5 L0 10 Z" fill="#e4b65b" />
+                      </marker>
+                      <marker
+                        id="arrowMistake"
+                        viewBox="0 0 10 10"
+                        markerWidth=".28"
+                        markerHeight=".28"
+                        refX="8.5"
+                        refY="5"
+                        orient="auto"
+                        markerUnits="userSpaceOnUse"
+                      >
+                        <path d="M0 0 L10 5 L0 10 Z" fill="#e28a55" />
+                      </marker>
+                      <marker
+                        id="arrowBlunder"
+                        viewBox="0 0 10 10"
+                        markerWidth=".28"
+                        markerHeight=".28"
+                        refX="8.5"
+                        refY="5"
+                        orient="auto"
+                        markerUnits="userSpaceOnUse"
+                      >
+                        <path d="M0 0 L10 5 L0 10 Z" fill="#d66b67" />
+                      </marker>
+                      <marker
+                        id="arrowMonster"
+                        viewBox="0 0 10 10"
+                        markerWidth=".28"
+                        markerHeight=".28"
+                        refX="8.5"
+                        refY="5"
+                        orient="auto"
+                        markerUnits="userSpaceOnUse"
+                      >
+                        <path d="M0 0 L10 5 L0 10 Z" fill="#c15da8" />
+                      </marker>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="board-caption">
+                  <div class="position-caption">
+                    <span class="live-dot"></span><span id="positionLabel">POSIÇÃO INICIAL</span
+                    ><span class="caption-separator">·</span><span id="moveCounter">0 LANCES</span>
+                  </div>
+                  <button class="copy-button" id="copyFenButton">Copiar FEN <span>⧉</span></button>
+                </div>
+                <div class="board-controls">
+                  <div class="history-controls" id="moveControls">
+                    <button class="square-button" id="firstMoveButton" title="Primeira posição">
+                      |◀
+                    </button>
+                    <button class="square-button" id="prevMoveButton" title="Voltar lance">
+                      ‹
+                    </button>
+                    <span class="ply-counter" id="movePlyLabel">0 / 0</span>
+                    <button class="square-button" id="nextMoveButton" title="Avançar lance">
+                      ›
+                    </button>
+                    <button class="square-button" id="lastMoveButton" title="Última posição">
+                      ▶|
+                    </button>
+                  </div>
+                  <div class="arrow-controls" id="arrowControls">
+                    <span class="arrow-control-label">SETAS</span>
+                    <button class="square-button" id="prevArrowButton" title="Voltar na sequência">
+                      ‹
+                    </button>
+                    <select id="arrowBatchSize" aria-label="Quantidade de setas exibidas">
+                      <option value="1" selected>1 lance</option>
+                      <option value="3">3 lances</option>
+                    </select>
+                    <button class="square-button" id="nextArrowButton" title="Avançar na sequência">
+                      ›
+                    </button>
+                    <span class="arrow-ply-counter" id="arrowPlyLabel">0 / 0</span>
+                  </div>
+                  <div class="board-mode-controls">
+                    <button class="mode-button active" id="analysisModeButton">Analisar</button>
+                    <button class="mode-button" id="editorModeButton">Editor de posição</button>
+                  </div>
+                </div>
+
+                <section class="editor-panel hidden" id="editorTools">
+                  <div class="editor-heading">
+                    <div>
+                      <span class="section-kicker">POSITION SETUP</span>
+                      <h2>Monte sua posição</h2>
+                      <p>
+                        Escolha uma peça e coloque quantas cópias quiser no tabuleiro. Arraste para
+                        posicionar ou substituir.
+                      </p>
+                    </div>
+                    <button class="subtle-button" id="clearBoardButton">Limpar tabuleiro</button>
+                  </div>
+                  <div class="editor-content">
+                    <div class="editor-piece-groups">
+                      <div class="piece-group">
+                        <span>BRANCAS</span>
+                        <div class="editor-palette" id="whitePalette"></div>
+                      </div>
+                      <div class="piece-group">
+                        <span>PRETAS</span>
+                        <div class="editor-palette" id="blackPalette"></div>
+                      </div>
+                      <div class="editor-actions">
+                        <button class="erase-button" id="eraseButton">⌫ Borracha</button
+                        ><label
+                          >Vez de
+                          <select id="editorTurn">
+                            <option value="w">Brancas</option>
+                            <option value="b">Pretas</option>
+                          </select></label
+                        >
+                      </div>
+                    </div>
+                    <div class="editor-summary">
+                      <span id="editorPieceCount">0 peças no tabuleiro</span
+                      ><span id="editorValidation">Cada lado precisa de um rei.</span>
+                    </div>
+                  </div>
+                  <div class="editor-footer">
+                    <button class="secondary-button" id="cancelEditorButton">Cancelar</button
+                    ><button class="primary-button" id="applyPositionButton">
+                      Aplicar e analisar <span>→</span>
+                    </button>
+                  </div>
+                </section>
+
+                <section class="record-panel">
+                  <div class="section-heading">
+                    <div>
+                      <span class="section-kicker">GAME RECORD</span>
+                      <h2>Movimentos</h2>
+                    </div>
+                    <span class="record-count" id="historyCount">0 PLY</span>
+                  </div>
+                  <div class="move-history" id="moveHistory">
+                    <div class="empty-history">Faça um lance para começar a partida.</div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <aside class="analysis-sidebar">
+            <section class="engine-panel">
+              <div class="engine-panel-heading">
+                <div>
+                  <span class="section-kicker">ENGINE ANALYSIS</span>
+                  <h2>Análise da posição</h2>
+                </div>
+                <span class="engine-pill" id="engine-pill"><i></i> ONLINE</span>
+              </div>
+              <div class="eval-summary">
+                <div class="eval-score" id="evalSummaryScore">—</div>
+                <div class="eval-verdict">
+                  <strong id="evalVerdict">Aguardando análise</strong
+                  ><span id="evalDepth">Stockfish pronto</span>
+                </div>
+              </div>
+              <div class="analysis-engine-picker">
+                <div class="settings-title">
+                  <strong>Personalidade da análise</strong>
+                  <span class="engine-picker-hint">TROQUE SEM SAIR DO TABULEIRO</span>
+                </div>
+                <div
+                  class="profile-picker analysis-profile-picker"
+                  aria-label="Engine de personalidade"
+                >
+                  <button class="profile-option" data-profile="patricia" type="button">
+                    <span class="profile-token patricia-token"
+                      ><img src="/assets/patricia.jpg" alt=""
+                    /></span>
+                    <span><strong>Patricia</strong><small>Agressiva</small></span>
+                    <i class="profile-check">✓</i>
+                  </button>
+                  <button class="profile-option selected" data-profile="brilliant" type="button">
+                    <span class="profile-token brilliant-token"
+                      ><img src="/assets/MrB.jpg" alt=""
+                    /></span>
+                    <span><strong>Mr. Brilliant</strong><small>Criativo</small></span>
+                    <i class="profile-check">✓</i>
+                  </button>
+                  <button class="profile-option" data-profile="monster" type="button">
+                    <span class="profile-token monster-token"
+                      ><img src="/assets/monster.png" alt=""
+                    /></span>
+                    <span><strong>Monster</strong><small>Iscas táticas</small></span>
+                    <i class="profile-check">✓</i>
+                  </button>
+                </div>
+              </div>
+              <div class="engine-settings">
+                <div class="settings-title">
+                  <strong>Força da análise</strong
+                  ><button class="text-button small" id="resetSettingsButton">Padrão</button>
+                </div>
+                <div class="range-control">
+                  <label for="depthInput">Profundidade <b id="depthValue">15</b></label
+                  ><input type="range" min="1" max="30" value="15" id="depthInput" />
+                  <div class="range-labels"><span>Rápida</span><span>Profunda</span></div>
+                </div>
+                <div class="multipv-control">
+                  <label for="multipvInput">Linhas candidatas</label
+                  ><select id="multipvInput">
+                    <option value="2">2 linhas</option>
+                    <option value="3" selected>3 linhas</option>
+                    <option value="4">4 linhas</option>
+                    <option value="6">6 linhas</option>
+                    <option value="8">8 linhas</option>
+                  </select>
+                </div>
+                <button class="primary-button analyze-button" id="analyzeButton">
+                  <span class="analyze-spark">✦</span
+                  ><span
+                    ><strong>Analisar posição</strong><small>Stockfish CPU + Leela GPU</small></span
+                  ><kbd>↵</kbd>
+                </button>
+                <div class="engine-footnote" id="engineFootnote">
+                  <span>●</span> CPU + GPU neural · processamento local
+                </div>
+              </div>
+            </section>
+
+            <section class="lines-panel">
+              <div class="section-heading">
+                <div>
+                  <span class="section-kicker">PRINCIPAL VARIATIONS</span>
+                  <h2>Melhores linhas</h2>
+                </div>
+                <span class="analysis-time" id="analysisTime">—</span>
+              </div>
+              <div class="analysis-placeholder" id="analysisPlaceholder">
+                <div class="thinking-mark">✦</div>
+                <strong>Pronto para analisar</strong>
+                <p>
+                  A engine calcula a melhor continuação e mostra os lances previstos para os dois
+                  lados.
+                </p>
+              </div>
+              <div class="analysis-content hidden" id="analysisContent">
+                <div class="side-plans">
+                  <div class="side-plan">
+                    <div class="plan-heading">
+                      <span class="plan-dot white-dot"></span><strong>BRANCAS</strong
+                      ><span id="whitePlanScore">—</span>
+                    </div>
+                    <div id="whitePlanMoves" class="plan-moves">—</div>
+                  </div>
+                  <div class="side-plan">
+                    <div class="plan-heading">
+                      <span class="plan-dot black-dot"></span><strong>PRETAS</strong
+                      ><span id="blackPlanScore">—</span>
+                    </div>
+                    <div id="blackPlanMoves" class="plan-moves">—</div>
+                  </div>
+                </div>
+                <div class="candidate-heading">
+                  <strong>Stockfish · CPU</strong><span>LINHAS TÁTICAS</span>
+                </div>
+                <div id="candidateList" class="candidate-list"></div>
+                <div class="gpu-analysis-block">
+                  <div class="gpu-analysis-heading">
+                    <strong>Leela Chess Zero · GPU</strong
+                    ><span id="gpuStatus">Verificando DirectML…</span>
+                  </div>
+                  <div id="gpuCandidateList" class="candidate-list">
+                    <div class="gpu-empty">
+                      As sugestões neurais aparecerão aqui após a análise.
+                    </div>
+                  </div>
+                </div>
+                <div class="arrow-legend" aria-label="Legenda de qualidade dos lances">
+                  <span><i class="q-brilliant"></i>Brilhante</span
+                  ><span><i class="q-excellent"></i>Excelente</span
+                  ><span><i class="q-best"></i>Melhor lance</span
+                  ><span><i class="q-good"></i>Bom</span
+                  ><span><i class="q-inaccuracy"></i>Imprecisão</span>
+                </div>
+                <div class="analysis-disclaimer" id="analysisDisclaimer">
+                  A linha selecionada é projetada no tabuleiro, lance a lance.
+                </div>
+              </div>
+            </section>
+
+            <div class="sidebar-footer">
+              <span>ROOKLAB · RUST + STOCKFISH + LC0</span><span>100% LOCAL</span>
+            </div>
+          </aside>
+        </main>
+
+        <section class="route-page subpage" id="playPage" data-page="play">
+          <div class="subpage-heading">
+            <div>
+              <span class="section-kicker">PLAYGROUND · PARTIDAS LOCAIS</span>
+              <h1>Escolha como quer jogar.</h1>
+              <p>
+                Selecione uma personalidade, ajuste a força e entre no tabuleiro. Ou assista a duas
+                estratégias se enfrentarem.
+              </p>
+            </div>
+            <span class="subpage-index">01 / PLAY</span>
+          </div>
+          <div class="play-layout">
+            <section class="play-setup-card">
+              <div class="section-heading">
+                <div>
+                  <span class="section-kicker">SEU OPONENTE</span>
+                  <h2>Personalidades</h2>
+                </div>
+                <span class="live-tag"><i></i> DISPONÍVEIS</span>
+              </div>
+              <div class="profile-picker play-profile-picker">
+                <button class="profile-option" id="patriciaProfile" data-profile="patricia">
+                  <span class="profile-token patricia-token"
+                    ><img src="/assets/patricia.jpg" alt="Retrato da Patricia" /></span
+                  ><span><strong>Patricia</strong><small>Agressiva · iniciativa</small></span
+                  ><i class="profile-check">✓</i>
+                </button>
+                <button
+                  class="profile-option selected"
+                  id="brilliantProfile"
+                  data-profile="brilliant"
+                >
+                  <span class="profile-token brilliant-token"
+                    ><img src="/assets/MrB.jpg" alt="Retrato do Mr. Brilliant" /></span
+                  ><span><strong>Mr. Brilliant</strong><small>Criativo · tático</small></span
+                  ><i class="profile-check">✓</i>
+                </button>
+                <button class="profile-option" id="monsterProfile" data-profile="monster">
+                  <span class="profile-token monster-token"
+                    ><img src="/assets/monster.png" alt="Retrato do Monster" /></span
+                  ><span><strong>Monster</strong><small>Iscas · armadilhas</small></span
+                  ><i class="profile-check">✓</i>
+                </button>
+              </div>
+              <div class="play-profile-detail" id="playProfileDetail">
+                <span class="detail-orb">✦</span>
+                <div>
+                  <strong>Mr. Brilliant</strong>
+                  <p>
+                    Procura combinações criativas, recursos táticos e lances inesperados sem
+                    abandonar a precisão.
+                  </p>
+                </div>
+              </div>
+              <div class="play-strength-control">
+                <div class="settings-title">
+                  <strong>Força do adversário</strong><b id="eloValue">2400 ELO</b>
+                </div>
+                <input type="range" min="1500" max="3190" step="10" value="2400" id="eloInput" />
+                <div class="range-labels"><span>1500 · Casual</span><span>3190 · Máxima</span></div>
+              </div>
+              <div class="humanize-card play-humanize-card" id="humanizeCard">
+                <div class="humanize-card-copy">
+                  <span class="humanize-mark">♟</span>
+                  <div>
+                    <strong>Partida contra a IA</strong
+                    ><small id="humanizeStatus">Você joga contra Mr. Brilliant</small>
+                  </div>
+                </div>
+                <button class="humanize-button" id="humanizeButton" aria-pressed="false">
+                  Começar partida <span>→</span>
+                </button>
+                <div class="humanize-footnote" id="humanizeSideLabel">
+                  A IA assume as peças da parte inferior do tabuleiro.
+                </div>
+              </div>
+            </section>
+            <section class="play-duel-card">
+              <div class="duel-art">
+                <span class="duel-glow"></span>
+                <div class="duel-engine-side white-engine-side">
+                  <span class="duel-side-label">BRANCAS</span>
+                  <img id="duelWhiteAvatar" src="/assets/patricia.jpg" alt="Patricia" />
+                  <strong id="duelWhiteName">Patricia</strong>
+                  <select id="duelWhiteProfile" aria-label="Engine das peças brancas">
+                    <option value="patricia" selected>Patricia</option>
+                    <option value="brilliant">Mr. Brilliant</option>
+                    <option value="monster">Monster</option>
+                  </select>
+                </div>
+                <b>VS</b>
+                <div class="duel-engine-side black-engine-side">
+                  <span class="duel-side-label">PRETAS</span>
+                  <img id="duelBlackAvatar" src="/assets/monster.png" alt="Monster" />
+                  <strong id="duelBlackName">Monster</strong>
+                  <select id="duelBlackProfile" aria-label="Engine das peças pretas">
+                    <option value="patricia">Patricia</option>
+                    <option value="brilliant">Mr. Brilliant</option>
+                    <option value="monster" selected>Monster</option>
+                  </select>
+                </div>
+              </div>
+              <span class="section-kicker">MODO ESPECTADOR</span>
+              <h2>Personalidade contra personalidade.</h2>
+              <p>
+                Escolha uma engine para cada lado e acompanhe a partida lance a lance. As brancas
+                ficam à esquerda e as pretas à direita.
+              </p>
+              <button class="primary-button duel-button" id="duelButton">
+                Assistir ao duelo <span>→</span>
+              </button>
+            </section>
+          </div>
+        </section>
+
+        <section class="route-page subpage" id="studyPage" data-page="study">
+          <div class="subpage-heading">
+            <div>
+              <span class="section-kicker">ESTUDOS · IMPORTAÇÃO</span>
+              <h1>Traga uma posição para o laboratório.</h1>
+              <p>
+                Carregue uma FEN isolada ou importe uma partida PGN completa para navegar pelos
+                lances e analisar momentos específicos.
+              </p>
+            </div>
+            <span class="subpage-index">02 / STUDY</span>
+          </div>
+          <div class="study-layout">
+            <section class="notation-panel study-import-card">
+              <div class="section-heading">
+                <div>
+                  <span class="section-kicker">POSITION SETUP</span>
+                  <h2>Importar FEN</h2>
+                </div>
+                <span class="study-format">.FEN</span>
+              </div>
+              <label class="field-label" for="fenInput">Notação Forsyth–Edwards</label>
+              <textarea
+                id="fenInput"
+                rows="4"
+                spellcheck="false"
+                placeholder="Cole aqui a FEN da posição que deseja estudar..."
+              ></textarea>
+              <div class="field-actions">
+                <button class="text-button" id="copyFenFieldButton">Copiar FEN atual</button
+                ><button class="small-action" id="loadFenButton">Abrir no tabuleiro ↗</button>
+              </div>
+            </section>
+            <section class="notation-panel study-import-card">
+              <div class="section-heading">
+                <div>
+                  <span class="section-kicker">GAME RECORD</span>
+                  <h2>Importar partida</h2>
+                </div>
+                <span class="study-format">.PGN</span>
+              </div>
+              <label class="field-label" for="pgnInput">Portable Game Notation</label>
+              <textarea
+                id="pgnInput"
+                rows="7"
+                spellcheck="false"
+                placeholder='[Event "Game"]&#10;1. e4 e5 2. Nf3 Nc6 *'
+              ></textarea>
+              <div class="field-actions">
+                <span class="field-hint">Você poderá percorrer todos os lances.</span
+                ><button class="small-action" id="loadPgnButton">Abrir partida ↗</button>
+              </div>
+            </section>
+            <div class="study-tip">
+              <span>✦</span>
+              <div>
+                <strong>Dica de estudo</strong>
+                <p>
+                  Depois de importar, use a navegação de lances abaixo do tabuleiro. Selecione um
+                  lance e execute uma nova análise para comparar as ideias da posição.
+                </p>
+              </div>
+              <button class="text-button" data-route="analysis">Abrir tabuleiro →</button>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
-  </header>
 
-  <main class="app-shell">
-    <section class="main-column">
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow"><span class="eyebrow-line"></span> WORKSPACE / 01</div>
-          <h1>Analysis <em>board.</em></h1>
-          <p>Explore a posição. Descubra o que o tabuleiro ainda esconde.</p>
-        </div>
-        <div class="game-actions">
-          <button class="soft-button" id="flipButton"><span class="flip-icon">↻</span> Virar tabuleiro</button>
-          <button class="soft-button" id="resetButton"><span>⟲</span> Reiniciar</button>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop hidden" id="aboutModal">
+      <div class="about-modal">
+        <button class="modal-close" id="closeModal">×</button
+        ><span class="section-kicker">SOBRE O PROJETO</span>
+        <h2>Chess, without the cloud.</h2>
+        <p>
+          RookLab roda localmente. Stockfish calcula tática na CPU e Leela Chess Zero avalia
+          posições com rede neural na GPU. Patricia, Mr. Brilliant e Monster aplicam critérios
+          diferentes para explorar as linhas calculadas.
+        </p>
+        <div class="modal-tech">
+          <span>RUST</span><span>STOCKFISH 19</span><span>LC0 · DIRECTML</span>
         </div>
       </div>
-
-      <div class="board-stage">
-        <div class="board-meta">
-          <div class="player-chip">
-            <div class="player-piece black-piece">♚</div>
-            <div><strong>Black</strong><span id="blackMeta">Aguardando análise</span></div>
-          </div>
-          <div class="turn-indicator"><span id="turnDot"></span><span id="turnLabel">Brancas jogam</span></div>
-        </div>
-        <div class="board-wrap">
-          <div class="rank-labels" id="rankLabels" aria-hidden="true"></div>
-          <div class="board" id="board" role="grid" aria-label="Tabuleiro de xadrez"></div>
-          <div class="file-labels" id="fileLabels" aria-hidden="true"></div>
-          <svg class="arrow-layer" id="arrowLayer" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden="true">
-            <defs><marker id="arrowHead" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 z" fill="#e7c56c"></path></marker></defs>
-          </svg>
-        </div>
-        <div class="board-footer">
-          <div class="position-info"><span class="live-dot"></span><span id="positionLabel">POSIÇÃO INICIAL</span><span class="separator">/</span><span id="moveCounter">0 MOVES</span></div>
-          <button class="fen-button" id="copyFenButton">COPIAR FEN <span>↗</span></button>
-        </div>
-      </div>
-
-      <div class="board-tools">
-        <div class="tool-group">
-          <button class="tool-button active" id="analysisModeButton"><span>⌕</span> Análise</button>
-          <button class="tool-button" id="editorModeButton"><span>▦</span> Editor de posição</button>
-        </div>
-        <div class="editor-tools hidden" id="editorTools">
-          <div class="editor-palette" id="editorPalette"></div>
-          <button class="mini-button" id="eraseButton">⌫ Apagar</button>
-          <button class="mini-button" id="clearBoardButton">Limpar</button>
-          <label class="side-select">Joga <select id="editorTurn"><option value="w">Brancas</option><option value="b">Pretas</option></select></label>
-          <button class="apply-button" id="applyPositionButton">Aplicar posição <span>→</span></button>
-        </div>
-        <div class="move-controls" id="moveControls">
-          <button class="move-control" id="firstMoveButton" title="Início">|◀</button>
-          <button class="move-control" id="prevMoveButton" title="Voltar">‹</button>
-          <span id="movePlyLabel">— / —</span>
-          <button class="move-control" id="nextMoveButton" title="Avançar">›</button>
-          <button class="move-control" id="lastMoveButton" title="Fim">▶|</button>
-        </div>
-      </div>
-
-      <div class="move-history-panel">
-        <div class="section-title-row"><div><span class="section-kicker">GAME RECORD</span><h2>Movimentos da partida</h2></div><span class="move-count" id="historyCount">0 PLY</span></div>
-        <div class="move-history" id="moveHistory"><div class="empty-history">Faça um lance no tabuleiro para começar a partida.</div></div>
-      </div>
-    </section>
-
-    <aside class="analysis-sidebar">
-      <div class="sidebar-heading"><div><span class="section-kicker">THE THINKING ROOM</span><h2>Engine profiles</h2></div><span class="engine-pill"><i></i> READY</span></div>
-
-      <div class="profile-switch" role="group" aria-label="Escolher personalidade">
-        <button class="profile-card" id="patriciaProfile" data-profile="patricia">
-          <span class="profile-top"><span class="profile-avatar patricia-avatar">P</span><span class="profile-state"></span></span>
-          <strong>Patricia</strong><span class="profile-style">THE AGGRESSOR</span>
-          <span class="profile-description">Pressão, iniciativa e ataques sem medo.</span>
-        </button>
-        <button class="profile-card selected" id="brilliantProfile" data-profile="brilliant">
-          <span class="profile-top"><span class="profile-avatar brilliant-avatar">✦</span><span class="profile-state"></span></span>
-          <strong>Mr. Brilliant</strong><span class="profile-style">THE VISIONARY</span>
-          <span class="profile-description">Ideias inesperadas, sacrifícios e combinações.</span>
-        </button>
-      </div>
-
-      <div class="engine-controls">
-        <div class="section-title-row compact"><div><span class="section-kicker">SEARCH CONFIGURATION</span><h3>Parâmetros</h3></div><button class="reset-settings" id="resetSettingsButton">RESET</button></div>
-        <div class="control-row">
-          <label for="depthInput">Profundidade <b id="depthValue">15</b></label>
-          <input type="range" min="1" max="30" value="15" id="depthInput">
-          <div class="range-ends"><span>Rápido</span><span>Profundo</span></div>
-        </div>
-        <div class="control-row">
-          <label for="eloInput">Força estimada <b id="eloValue">2400 ELO</b></label>
-          <input type="range" min="1500" max="3190" step="10" value="2400" id="eloInput">
-          <div class="range-ends"><span>1500</span><span>3190</span></div>
-        </div>
-        <div class="control-bottom">
-          <label for="multipvInput">Linhas candidatas</label>
-          <select id="multipvInput"><option value="2">2 linhas</option><option value="3">3 linhas</option><option value="4" selected>4 linhas</option><option value="6">6 linhas</option><option value="8">8 linhas</option></select>
-        </div>
-        <button class="analyze-button" id="analyzeButton"><span class="analyze-icon">✦</span><span><strong>Analisar posição</strong><small>Stockfish · CPU local</small></span><kbd>↵</kbd></button>
-        <div class="engine-footnote"><span class="cpu-icon">▥</span> 2 threads · 128 MB hash · sem GPU</div>
-      </div>
-
-      <div class="analysis-results">
-        <div class="results-header"><div><span class="section-kicker">LIVE ANALYSIS</span><h3>Linhas previstas</h3></div><span class="analysis-time" id="analysisTime">—</span></div>
-        <div class="analysis-placeholder" id="analysisPlaceholder"><div class="placeholder-orbit"><span>✦</span></div><strong>O tabuleiro está à espera.</strong><p>Escolha uma personalidade e inicie a análise para revelar as linhas de jogo.</p></div>
-        <div class="analysis-content hidden" id="analysisContent">
-          <div class="evaluation-bar"><div class="eval-black" id="evalBlack"></div><div class="eval-white" id="evalWhite"></div><span id="evalText">0.0</span></div>
-          <div class="side-plans">
-            <div class="side-plan"><div class="plan-heading"><span class="plan-dot white-dot"></span><strong>BRANCAS</strong><span id="whitePlanScore">—</span></div><div id="whitePlanMoves" class="plan-moves">—</div></div>
-            <div class="side-plan"><div class="plan-heading"><span class="plan-dot black-dot"></span><strong>PRETAS</strong><span id="blackPlanScore">—</span></div><div id="blackPlanMoves" class="plan-moves">—</div></div>
-          </div>
-          <div class="candidate-heading"><span>ALTERNATIVAS</span><span>SELECIONE UMA LINHA</span></div>
-          <div id="candidateList" class="candidate-list"></div>
-          <div class="analysis-disclaimer" id="analysisDisclaimer">As linhas são continuações calculadas a partir da posição atual.</div>
-        </div>
-      </div>
-
-      <div class="arena-card">
-        <div class="arena-art"><span class="arena-star">✦</span><span class="arena-piece">♞</span><span class="arena-glow"></span></div>
-        <div class="arena-copy"><span class="section-kicker">EXPERIMENTAL MODE</span><strong>Personality clash.</strong><p>Coloque as duas mentes frente a frente.</p><button id="duelButton" class="duel-button">Patricia vs Mr. Brilliant <span>→</span></button></div>
-      </div>
-      <div class="sidebar-bottom"><span>ROOKLAB <b>v0.1</b></span><span>BUILT FOR THE CURIOUS.</span></div>
-    </aside>
-  </main>
-
-  <div class="toast" id="toast" role="status"></div>
-  <div class="modal-backdrop hidden" id="aboutModal">
-    <div class="about-modal"><button class="modal-close" id="closeModal">×</button><span class="section-kicker">ABOUT THIS PROJECT</span><h2>Chess, without the cloud.</h2><p>RookLab roda localmente no seu computador. O Rust coordena a análise e o Stockfish calcula as linhas. Patricia e Mr. Brilliant são perfis de busca diferentes sobre o mesmo motor de xadrez.</p><p>Mr. Brilliant amplia a busca por candidatos e dá prioridade a ideias táticas e combinações. Isso explora possibilidades criativas, mas não garante que todo lance incomum seja objetivamente melhor.</p><div class="modal-tech"><span>RUST</span><span>STOCKFISH 19</span><span>CPU ONLY</span></div></div>
-  </div>
-  <script type="module" src="./app.js"></script>
-</body>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
 </html>
